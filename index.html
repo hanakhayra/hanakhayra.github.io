@@ -56,11 +56,11 @@
 
   /* top bar */
   .navbar { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
-  .nav-inner { max-width: 960px; margin: 0 auto; padding: 8px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
-  .brand { display: flex; align-items: center; gap: 8px; margin-right: auto; min-width: 0; text-decoration: none; color: var(--ink); font-family: var(--serif); font-size: 1.1rem; letter-spacing: 0.02em; }
+  .nav-inner { max-width: 960px; margin: 0 auto; padding: 8px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .brand { display: flex; align-items: center; gap: 8px; margin-right: auto; min-width: 0; text-decoration: none; color: var(--ink); font-family: var(--serif); font-size: 1rem; letter-spacing: 0.02em; }
   .brand .dot { color: var(--gold); }
   .logo { display: flex; align-items: center; background: #fff; border-radius: 8px; padding: 3px 6px; }
-  .logo img { height: 30px; width: auto; display: block; }
+  .logo img { height: 24px; width: auto; display: block; }
   .logo .logo-text { display: none; font-weight: 700; letter-spacing: 0.1em; color: #0b1f3f; padding: 2px 4px; font-size: 0.85rem; }
   .logo.nologo img { display: none; }
   .logo.nologo .logo-text { display: block; }
@@ -114,15 +114,34 @@
   .mail { display: block; max-width: 460px; margin: 32px auto 0; padding: 20px 18px; font-family: var(--serif); font-size: clamp(1rem, 4.2vw, 1.25rem); text-decoration: none; word-break: break-word; }
   .linkedin { display: block; width: fit-content; margin: 18px auto 0; padding: 10px 28px; }
 
-  /* photo frame with shell and starfish */
-  .frame { position: relative; width: 170px; margin: 34px auto 34px; padding: 8px; background: var(--surface); border: 1px solid var(--gold); border-radius: 999px 999px 14px 14px; box-shadow: 0 0 0 5px var(--bg), 0 0 0 6px var(--gold), 0 18px 34px rgba(0,0,0,0.35); }
-  .frame img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 28%; border-radius: 999px 999px 8px 8px; }
+
+  /* framed portrait */
+  .portrait { position: relative; width: 190px; margin: 30px auto 30px; }
+  .portrait .framed { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 22px rgba(0,0,0,0.45)); }
+  .portrait .shell { width: 46px; height: 53px; left: -16px; bottom: 6px; transform: rotate(-14deg); }
+  .portrait .star { width: 50px; height: 50px; right: -16px; bottom: 2px; transform: rotate(16deg); }
+  .portrait .spark.k1 { width: 16px; height: 16px; top: 14%; right: -10px; }
+  .portrait .spark.k2 { width: 12px; height: 12px; top: 42%; left: -10px; animation-delay: -1.2s; }
+
+  /* school logos */
+  .card.edu { display: flex; align-items: center; gap: 16px; }
+  .crest { flex: 0 0 58px; width: 58px; height: 58px; border-radius: 12px; background: #fff; border: 1px solid var(--line); overflow: hidden; }
+  .crest img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .edu-body { min-width: 0; }
+
+  /* talk posters */
+  .card.talk { display: flex; align-items: flex-start; gap: 16px; }
+  .thumb { flex: 0 0 88px; width: 88px; padding: 0; border: 1px solid var(--gold); border-radius: 8px; overflow: hidden; background: none; cursor: zoom-in; }
+  .thumb img { display: block; width: 100%; height: auto; }
+  .thumb:hover { filter: brightness(1.12); }
+  .talk-body { min-width: 0; }
+  .card.left p.meta { margin-top: 10px; font-size: 0.85rem; line-height: 1.6; }
+  .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(3,10,24,0.92); display: flex; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+  .lightbox[hidden] { display: none; }
+  .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+  .lb-close { position: absolute; top: 14px; right: 18px; color: #fff; font-size: 0.85rem; letter-spacing: 0.1em; }
 
   .deco { position: absolute; display: block; pointer-events: none; }
-  .frame .shell { width: 54px; height: 62px; left: -30px; bottom: -20px; transform: rotate(-14deg); }
-  .frame .star { width: 58px; height: 58px; right: -30px; bottom: -22px; transform: rotate(16deg); }
-  .frame .spark.k1 { width: 18px; height: 18px; top: 18%; right: -22px; }
-  .frame .spark.k2 { width: 14px; height: 14px; top: 46%; left: -24px; animation-delay: -1.2s; }
   .spark { animation: twinkle 3.2s ease-in-out infinite; }
 
   /* bottom band with the shore photo */
@@ -217,12 +236,12 @@
 <main>
   <section class="block" id="about">
     <h2>About</h2>
-    <div class="frame">
+    <div class="portrait">
       <svg class="deco spark k1" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#sparkle"/></svg>
       <svg class="deco spark k2" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#sparkle"/></svg>
-      <svg class="deco shell " viewBox="0 -8 100 116" aria-hidden="true"><use href="#scallop"/></svg>
-      <svg class="deco star " viewBox="0 0 100 100" aria-hidden="true"><use href="#starfish"/></svg>
-      <img src="photo.jpg" alt="Photo of Hana Khayra" onerror="this.closest('.frame').style.display='none'">
+      <img class="framed" src="framed.png" alt="Portrait of Hana Khayra in an ornate frame" width="400" height="585">
+      <svg class="deco shell" viewBox="0 -8 100 116" aria-hidden="true"><use href="#scallop"/></svg>
+      <svg class="deco star" viewBox="0 0 100 100" aria-hidden="true"><use href="#starfish"/></svg>
     </div>
     <p class="about-text">Hello, I'm Hana, a Computer Science student specialising in Data Engineering at UTM Johor Bahru. I'm building this page to share my work as I learn and grow.</p>
   </section>
@@ -242,27 +261,48 @@
   <section class="block" id="education">
     <h2>Education</h2>
     <div class="cards wide">
-      <div class="card left"><span class="tag">Current</span><h3>Universiti Teknologi Malaysia, Johor Bahru</h3><p>Computer Science (Data Engineering)</p></div>
-      <div class="card left"><span class="tag">Completed</span><h3>Kolej Matrikulasi Negeri Sembilan</h3><p>Matriculation</p></div>
-      <div class="card left"><span class="tag">School</span><h3>SMKA Sheikh Abdullah Fahim</h3><p>Secondary school</p></div>
+      <div class="card left edu">
+        <span class="crest"><img src="logo-utm.png" alt="UTM logo" loading="lazy"></span>
+        <div class="edu-body"><span class="tag">Current</span><h3>Universiti Teknologi Malaysia, Johor Bahru</h3><p>Computer Science (Data Engineering)</p></div>
+      </div>
+      <div class="card left edu">
+        <span class="crest"><img src="logo-kmns.png" alt="Kolej Matrikulasi Negeri Sembilan logo" loading="lazy"></span>
+        <div class="edu-body"><span class="tag">Completed</span><h3>Kolej Matrikulasi Negeri Sembilan</h3><p>Matriculation</p></div>
+      </div>
+      <div class="card left edu">
+        <span class="crest"><img src="logo-smka.png" alt="SMKA Sheikh Abdullah Fahim logo" loading="lazy"></span>
+        <div class="edu-body"><span class="tag">School</span><h3>SMKA Sheikh Abdullah Fahim</h3><p>Secondary school</p></div>
+      </div>
     </div>
   </section>
 
   <section class="block" id="activities">
     <h2>Activities &amp; Projects</h2>
     <div class="cards wide">
-      <div class="card left">
-        <span class="tag">Industry Talk 1</span>
-        <h3>Dr Zahari Othman</h3>
-        <p>Director, Center for Teaching Thinking &amp; Innovation (CenT-TI)</p>
+      <div class="card left talk">
+        <button class="thumb" type="button" data-full="talk1.jpg" data-alt="Poster: Industry Talk, Creative Thinking, by Dr Zahari Othman" aria-label="View the poster for Industry Talk 1">
+          <img src="talk1.jpg" alt="Poster: Industry Talk, Creative Thinking" loading="lazy">
+        </button>
+        <div class="talk-body">
+          <span class="tag">Industry Talk 1</span>
+          <h3>Dr Zahari Othman</h3>
+          <p>Director, Center for Teaching Thinking &amp; Innovation (CenT-TI)</p>
+          <p class="meta">Creative Thinking<br>3 November 2026<br>10 am &ndash; 6 pm<br>BK1, Block N28</p>
+        </div>
       </div>
-      <div class="card left">
-        <span class="tag">Industry Talk 2</span>
-        <h3>Muhammad Haziq</h3>
-        <p>Manager, Analytics Engineering, ORTECH</p>
+      <div class="card left talk">
+        <button class="thumb" type="button" data-full="talk2.jpg" data-alt="Poster: Industry Talk, Case Study ORTECH, by Muhammad Haziq" aria-label="View the poster for Industry Talk 2">
+          <img src="talk2.jpg" alt="Poster: Industry Talk, Case Study ORTECH" loading="lazy">
+        </button>
+        <div class="talk-body">
+          <span class="tag">Industry Talk 2</span>
+          <h3>Muhammad Haziq</h3>
+          <p>Manager, Analytics Engineering, ORTECH</p>
+          <p class="meta">Case Study: ORTECH<br>24 November 2026<br>10:15 am<br>DK7, Block N24</p>
+        </div>
       </div>
     </div>
-    <p class="soon">My first projects are coming soon.</p>
+    <p class="soon">Tap a poster to enlarge it. My first projects are coming soon.</p>
   </section>
 
   <section class="block" id="certificates">
@@ -286,6 +326,11 @@
   <svg class="deco spark k2" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#sparkle"/></svg>
   <p>&copy; 2026 HANA KHAYRA BINTI MOHD NAZIR</p>
 </footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Poster">
+  <img alt="">
+  <span class="lb-close">CLOSE &#10005;</span>
+</div>
 
 <script>
 (function () {
@@ -329,6 +374,19 @@
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
+  var lb = document.getElementById('lightbox');
+  var lbImg = lb.querySelector('img');
+  function closeLb() { lb.hidden = true; lbImg.removeAttribute('src'); }
+  [].slice.call(document.querySelectorAll('.thumb')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      lbImg.src = b.getAttribute('data-full');
+      lbImg.alt = b.getAttribute('data-alt') || '';
+      lb.hidden = false;
+    });
+  });
+  lb.addEventListener('click', closeLb);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+
   mark('about');
 })();
 </script>
