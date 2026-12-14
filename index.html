@@ -141,11 +141,6 @@
   .more { display: inline-block; margin-top: 12px; padding: 6px 14px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; }
   .more:hover { background: var(--gold); color: var(--bg); }
 
-  /* photo gallery inside a card */
-  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: 8px; margin-top: 18px; }
-  .gallery .thumb { flex: none; width: 100%; }
-  .gallery .thumb img { aspect-ratio: 4 / 3; object-fit: cover; }
-
   .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(3,10,24,0.92); display: flex; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
   .lightbox[hidden] { display: none; }
   .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
@@ -330,22 +325,20 @@
           <p class="meta">Case Study: ORTECH<br>24 November 2026<br>10:15 am<br>DK7, Block N24</p>
         </div>
       </div>
-      <div class="card left">
-        <span class="tag">Event Committee</span>
-        <h3>SUSKOM 2026</h3>
-        <p>Sukan Sains Komputer (Computer Science Sports Carnival)</p>
-        <p class="meta">10 &ndash; 12 December 2026<br>Committee Member<br>Sponge Water Relay, Sukan Rakyat<br>12 December 2026, Padang Kolej Datin Seri Endon</p>
-        <p style="margin-top:12px">I had the opportunity to serve as a committee member in organising SUSKOM 2026 (Sukan Sains Komputer), a Computer Science sports carnival held from 10 to 12 December 2026. Being part of the committee gave me first-hand experience of how an event is planned and carried out, from the preparation stage until the programme day itself.</p>
-        <div class="gallery">
-          <button class="thumb" type="button" data-full="suskom1.jpg" data-alt="SUSKOM 2026 Sponge Water Relay, photo 1" aria-label="View SUSKOM photo 1"><img src="suskom1.jpg" alt="SUSKOM 2026 Sponge Water Relay, photo 1" loading="lazy"></button>
-          <button class="thumb" type="button" data-full="suskom2.jpg" data-alt="SUSKOM 2026 Sponge Water Relay, photo 2" aria-label="View SUSKOM photo 2"><img src="suskom2.jpg" alt="SUSKOM 2026 Sponge Water Relay, photo 2" loading="lazy"></button>
-          <button class="thumb" type="button" data-full="suskom3.jpg" data-alt="SUSKOM 2026 Sponge Water Relay, photo 3" aria-label="View SUSKOM photo 3"><img src="suskom3.jpg" alt="SUSKOM 2026 Sponge Water Relay, photo 3" loading="lazy"></button>
-          <button class="thumb" type="button" data-full="suskom4.jpg" data-alt="SUSKOM 2026 Sponge Water Relay, photo 4" aria-label="View SUSKOM photo 4"><img src="suskom4.jpg" alt="SUSKOM 2026 Sponge Water Relay, photo 4" loading="lazy"></button>
-          <button class="thumb" type="button" data-full="suskom5.jpg" data-alt="SUSKOM 2026 Sponge Water Relay, photo 5" aria-label="View SUSKOM photo 5"><img src="suskom5.jpg" alt="SUSKOM 2026 Sponge Water Relay, photo 5" loading="lazy"></button>
+      <div class="card left talk">
+        <button class="thumb" type="button" data-full="suskom-poster.jpg" data-alt="Poster: SUSKOM 2026 Game Registration" aria-label="View the poster for SUSKOM 2026">
+          <img src="suskom-poster.jpg" alt="Poster: SUSKOM 2026 Game Registration" loading="lazy">
+        </button>
+        <div class="talk-body">
+          <span class="tag">Event Committee</span>
+          <h3>SUSKOM 2026</h3>
+          <p>Sukan Sains Komputer (Computer Science Sports Carnival)</p>
+          <p class="meta">10 &ndash; 12 December 2026<br>Committee Member<br>Sponge Water Relay, Sukan Rakyat<br>12 December 2026, Padang Kolej Datin Seri Endon</p>
+          <a class="more" href="talks/suskom.html">View details</a>
         </div>
       </div>
     </div>
-    <p class="soon">Tap a poster or photo to enlarge it. My first projects are coming soon.</p>
+    <p class="soon">Tap a poster to enlarge it. My first projects are coming soon.</p>
   </section>
 
   <section class="block" id="certificates">
