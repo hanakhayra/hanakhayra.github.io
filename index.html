@@ -84,8 +84,9 @@
   }
 
   /* intro: name and course on the left, photo on the right */
-  .hero { background: linear-gradient(135deg, #0b2040 0%, #07142b 100%); border-bottom: 1px solid var(--line); }
-  .hero-wrap { max-width: 960px; margin: 0 auto; padding: 56px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+  .hero { position: relative; background: #0b2040 url("hero.jpg") center / cover no-repeat; border-bottom: 1px solid var(--line); }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,20,43,0.45) 0%, rgba(7,20,43,0.78) 100%); }
+  .hero-wrap { position: relative; max-width: 960px; margin: 0 auto; padding: 56px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
   .hero-in { flex: 1 1 340px; min-width: 0; text-align: left; }
   h1 { margin: 0 0 12px; font-family: var(--serif); font-weight: 400; font-size: clamp(1.15rem, 4.4vw, 1.8rem); letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.6; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.5); }
   h1 span { display: inline-block; opacity: 0; transform: translateY(10px); animation: rise 0.7s ease forwards; }
@@ -217,7 +218,7 @@
         <img src="utm-logo.png" alt="UTM logo" onerror="this.parentNode.classList.add('nologo')">
         <span class="logo-text">UTM</span>
       </span>
-      <span>hnkhayra<span class="dot">.</span></span>
+      <span>hnkhayra</span>
     </a>
     <nav class="nav-menu" aria-label="Sections">
       <ul class="nav-links">
@@ -249,7 +250,7 @@
       <div class="hero-line"></div>
     </div>
     <div class="hero-photo">
-      <img src="profile.jpg" alt="Portrait of Hana Khayra" width="210" height="270" onerror="this.onerror=null;this.src='hero.jpg'">
+      <img src="profile.jpg" alt="Portrait of Hana Khayra" width="210" height="270" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='profile.png';}else{this.style.display='none';}">
     </div>
   </div>
 </section>
@@ -319,7 +320,7 @@
       </div>
       <div class="card left talk">
         <button class="thumb" type="button" data-full="suskom-poster.png" data-alt="Poster: SUSKOM 2026 Game Registration" aria-label="View the poster for SUSKOM 2026">
-          <img src="suskom-poster.png" alt="Poster: SUSKOM 2026 Game Registration" loading="lazy">
+          <img src="suskom-poster.png" alt="Poster: SUSKOM 2026 Game Registration" loading="lazy" onerror="this.onerror=null;this.src='suskom-poster.jpg'">
         </button>
         <div class="talk-body">
           <span class="tag">Event Committee</span>
@@ -407,7 +408,8 @@
   function closeLb() { lb.hidden = true; lbImg.removeAttribute('src'); }
   [].slice.call(document.querySelectorAll('.thumb')).forEach(function (b) {
     b.addEventListener('click', function () {
-      lbImg.src = b.getAttribute('data-full');
+      var im = b.querySelector('img');
+      lbImg.src = (im && im.getAttribute('src')) || b.getAttribute('data-full');
       lbImg.alt = b.getAttribute('data-alt') || '';
       lb.hidden = false;
     });
