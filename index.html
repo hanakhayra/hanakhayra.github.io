@@ -83,14 +83,16 @@
     .nav-menu { order: 0; flex-basis: auto; margin-left: auto; }
   }
 
-  /* top banner with your photo */
-  .hero { position: relative; background: #0b2040 url("hero.jpg") center / cover no-repeat; height: clamp(210px, 38vw, 300px); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 20px; }
-  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,20,43,0.45) 0%, rgba(7,20,43,0.78) 100%); }
-  .hero-in { position: relative; }
-  h1 { margin: 0 0 10px; font-family: var(--serif); font-weight: 400; font-size: clamp(1.15rem, 4.6vw, 1.9rem); letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.5; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.5); }
+  /* intro: name and course on the left, photo on the right */
+  .hero { background: linear-gradient(135deg, #0b2040 0%, #07142b 100%); border-bottom: 1px solid var(--line); }
+  .hero-wrap { max-width: 960px; margin: 0 auto; padding: 56px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+  .hero-in { flex: 1 1 340px; min-width: 0; text-align: left; }
+  h1 { margin: 0 0 12px; font-family: var(--serif); font-weight: 400; font-size: clamp(1.15rem, 4.4vw, 1.8rem); letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.6; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.5); }
   h1 span { display: inline-block; opacity: 0; transform: translateY(10px); animation: rise 0.7s ease forwards; }
-  .role { margin: 0; color: #d3def1; font-size: 0.9rem; letter-spacing: 0.08em; opacity: 0; animation: fade 0.8s ease 0.9s forwards; text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
-  .hero-line { width: 64px; height: 1px; background: var(--gold); margin: 14px auto 0; opacity: 0; animation: fade 0.8s ease 1.1s forwards; }
+  .role { margin: 0; color: #d3def1; font-size: 0.95rem; letter-spacing: 0.06em; opacity: 0; animation: fade 0.8s ease 0.9s forwards; }
+  .hero-line { width: 64px; height: 1px; background: var(--gold); margin: 16px 0 0; opacity: 0; animation: fade 0.8s ease 1.1s forwards; }
+  .hero-photo { flex: 0 0 auto; margin: 0 auto; }
+  .hero-photo img { display: block; width: 210px; height: 270px; object-fit: cover; border-radius: 16px; border: 1px solid var(--gold); box-shadow: 0 14px 30px rgba(0,0,0,0.4); }
 
   main { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
@@ -98,7 +100,7 @@
   .block { padding: 60px 0 0; }
   .block h2 { margin: 0; text-align: center; font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 4.6vw, 2rem); letter-spacing: 0.05em; line-height: 1.25; }
   .block h2::after { content: ""; display: block; width: 56px; height: 2px; margin: 14px auto 0; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-  .about-text { max-width: 560px; margin: 0 auto; text-align: center; color: var(--ink); }
+  .about-text { max-width: 560px; margin: 28px auto 0; text-align: center; color: var(--ink); }
   .soon { margin: 22px 0 0; text-align: center; color: var(--muted); font-style: italic; font-size: 0.95rem; }
 
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 14px; margin-top: 32px; }
@@ -113,15 +115,6 @@
   .tag { display: block; margin-bottom: 10px; color: var(--gold); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
   .mail { display: block; max-width: 460px; margin: 32px auto 0; padding: 20px 18px; font-family: var(--serif); font-size: clamp(1rem, 4.2vw, 1.25rem); text-decoration: none; word-break: break-word; }
   .linkedin { display: block; width: fit-content; margin: 18px auto 0; padding: 10px 28px; }
-
-
-  /* framed portrait */
-  .portrait { position: relative; width: 190px; margin: 30px auto 30px; }
-  .portrait .framed { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 22px rgba(0,0,0,0.45)); }
-  .portrait .shell { width: 46px; height: 53px; left: -16px; bottom: 6px; transform: rotate(-14deg); }
-  .portrait .star { width: 50px; height: 50px; right: -16px; bottom: 2px; transform: rotate(16deg); }
-  .portrait .spark.k1 { width: 16px; height: 16px; top: 14%; right: -10px; }
-  .portrait .spark.k2 { width: 12px; height: 12px; top: 42%; left: -10px; animation-delay: -1.2s; }
 
   /* school logos */
   .card.edu { display: flex; align-items: center; gap: 16px; }
@@ -193,7 +186,7 @@
     </filter>
     <symbol id="scallop" viewBox="0 -8 100 116"><g filter="url(#drop)"><path d="M50 90 L-22.2 66.3 Q-28.2 51.9 -13.1 47.7 Z" fill="url(#ribA)" stroke="#6f7fb4" stroke-opacity=".55" stroke-width=".7" stroke-linejoin="round"/><path d="M50 90 L-12.9 47.3 Q-14.7 31.8 1.0 31.9 Z" fill="url(#ribB)" stroke="#6f7fb4" stroke-opacity=".55" stroke-width=".7" stroke-linejoin="round"/><path d="M50 90 L1.3 31.6 Q3.9 16.2 18.9 20.7 Z" fill="url(#ribA)" stroke="#6f7fb4" stroke-opacity=".55" stroke-width=".7" stroke-linejoin="round"/><path d="M50 90 L19.3 20.5 Q26.0 6.4 39.2 14.8 Z" fill="url(#ribB)" stroke="#6f7fb4" stroke-opacity=".55" stroke-width=".7" stroke-linejoin="round"/><path d="M50 90 L39.6 14.7 Q50.0 3.0 60.4 14.7 Z" fill="url(#ribA)" stroke="#6f7fb4" stroke-opacity=".55" stroke-width=".7" stroke-linejoin="round"/><path d="M50 90 L60.8 14.8 Q74.0 6.4 80.7 20.5 Z" fill="url(#ribB)" stroke="#6f7fb4" stroke-opacity=".55" stroke-width=".7" stroke-linejoin="round"/><path d="M50 90 L81.1 20.7 Q96.1 16.2 98.7 31.6 Z" fill="url(#ribA)" stroke="#6f7fb4" stroke-opacity=".55" stroke-width=".7" stroke-linejoin="round"/><path d="M50 90 L99.0 31.9 Q114.7 31.8 112.9 47.3 Z" fill="url(#ribB)" stroke="#6f7fb4" stroke-opacity=".55" stroke-width=".7" stroke-linejoin="round"/><path d="M50 90 L113.1 47.7 Q128.2 51.9 122.2 66.3 Z" fill="url(#ribA)" stroke="#6f7fb4" stroke-opacity=".55" stroke-width=".7" stroke-linejoin="round"/><path d="M27.5 77.0 A26 26 0 0 1 72.5 77.0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><path d="M11.9 68.0 A44 44 0 0 1 88.1 68.0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><path d="M-3.7 59.0 A62 62 0 0 1 103.7 59.0" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><path d="M34 86 L66 86 L72 97 Q50 104 28 97 Z" fill="url(#shellEar)" stroke="#6f7fb4" stroke-opacity=".6" stroke-width=".8"/><ellipse cx="36" cy="42" rx="20" ry="34" transform="rotate(-28 36 42)" fill="url(#gloss)"/><path d="M-18.3 56.7 Q50 -6 118.3 56.7" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.2"/></g></symbol>
 
-    <!-- starfish: one petal and one row of dots, reused 5 times (same look, shorter code) -->
+    <!-- starfish: one petal and one row of dots, reused 5 times -->
     <path id="petal" d="M40 52 C40 38 44 22 50 5 C56 22 60 38 60 52 Z" fill="url(#starBody)" stroke="url(#starBody)" stroke-width="3" stroke-linejoin="round"/>
     <g id="dots"><path d="M50 48 L50 12" stroke="#7d2e14" stroke-opacity=".38" stroke-width="1.2" stroke-linecap="round"/><circle cx="50" cy="40" r="2.4" fill="#ffe7c9" fill-opacity=".9"/><circle cx="50" cy="32" r="2.1" fill="#ffe7c9" fill-opacity=".9"/><circle cx="50" cy="24" r="1.8" fill="#ffe7c9" fill-opacity=".9"/><circle cx="50" cy="17" r="1.4" fill="#ffe7c9" fill-opacity=".9"/><circle cx="50" cy="11" r="1.0" fill="#ffe7c9" fill-opacity=".9"/><circle cx="45.2" cy="38" r="0.95" fill="#ffe7c9" fill-opacity=".7"/><circle cx="54.8" cy="38" r="0.95" fill="#ffe7c9" fill-opacity=".7"/><circle cx="45.2" cy="30" r="0.9" fill="#ffe7c9" fill-opacity=".7"/><circle cx="54.8" cy="30" r="0.9" fill="#ffe7c9" fill-opacity=".7"/><circle cx="45.2" cy="22" r="0.8" fill="#ffe7c9" fill-opacity=".7"/><circle cx="54.8" cy="22" r="0.8" fill="#ffe7c9" fill-opacity=".7"/><circle cx="45.2" cy="15" r="0.65" fill="#ffe7c9" fill-opacity=".7"/><circle cx="54.8" cy="15" r="0.65" fill="#ffe7c9" fill-opacity=".7"/></g>
     <symbol id="starfish" viewBox="0 0 100 100"><g filter="url(#drop)">
@@ -224,7 +217,7 @@
         <img src="utm-logo.png" alt="UTM logo" onerror="this.parentNode.classList.add('nologo')">
         <span class="logo-text">UTM</span>
       </span>
-      <span>Hana Khayra<span class="dot">.</span></span>
+      <span>hnkhayra<span class="dot">.</span></span>
     </a>
     <nav class="nav-menu" aria-label="Sections">
       <ul class="nav-links">
@@ -243,29 +236,27 @@
 </header>
 
 <section class="hero" aria-label="Introduction">
-  <div class="hero-in">
-    <h1>
-      <span style="animation-delay:0.1s">Hana</span>
-      <span style="animation-delay:0.25s">Khayra</span>
-      <span style="animation-delay:0.4s">Binti</span>
-      <span style="animation-delay:0.55s">Mohd</span>
-      <span style="animation-delay:0.7s">Nazir</span>
-    </h1>
-    <p class="role">Computer Science (Data Engineering) &middot; Universiti Teknologi Malaysia</p>
-    <div class="hero-line"></div>
+  <div class="hero-wrap">
+    <div class="hero-in">
+      <h1>
+        <span style="animation-delay:0.1s">Hana</span>
+        <span style="animation-delay:0.25s">Khayra</span>
+        <span style="animation-delay:0.4s">Binti</span>
+        <span style="animation-delay:0.55s">Mohd</span>
+        <span style="animation-delay:0.7s">Nazir</span>
+      </h1>
+      <p class="role">Computer Science (Data Engineering) &middot; Universiti Teknologi Malaysia</p>
+      <div class="hero-line"></div>
+    </div>
+    <div class="hero-photo">
+      <img src="profile.jpg" alt="Portrait of Hana Khayra" width="210" height="270" onerror="this.onerror=null;this.src='hero.jpg'">
+    </div>
   </div>
 </section>
 
 <main>
   <section class="block" id="about">
     <h2>About</h2>
-    <div class="portrait">
-      <svg class="deco spark k1" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#sparkle"/></svg>
-      <svg class="deco spark k2" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#sparkle"/></svg>
-      <img class="framed" src="framed.png" alt="Portrait of Hana Khayra in an ornate frame" width="400" height="585">
-      <svg class="deco shell" viewBox="0 -8 100 116" aria-hidden="true"><use href="#scallop"/></svg>
-      <svg class="deco star" viewBox="0 0 100 100" aria-hidden="true"><use href="#starfish"/></svg>
-    </div>
     <p class="about-text">Hello, I'm Hana, a Computer Science student specialising in Data Engineering at UTM Johor Bahru. I'm building this page to share my work as I learn and grow.</p>
   </section>
 
@@ -323,11 +314,12 @@
           <h3>Muhammad Haziq</h3>
           <p>Manager, Analytics Engineering, ORTECH</p>
           <p class="meta">Case Study: ORTECH<br>24 November 2026<br>10:15 am<br>DK7, Block N24</p>
+          <a class="more" href="talks/talk2.html">View details</a>
         </div>
       </div>
       <div class="card left talk">
-        <button class="thumb" type="button" data-full="suskom-poster.jpg" data-alt="Poster: SUSKOM 2026 Game Registration" aria-label="View the poster for SUSKOM 2026">
-          <img src="suskom-poster.jpg" alt="Poster: SUSKOM 2026 Game Registration" loading="lazy">
+        <button class="thumb" type="button" data-full="suskom-poster.png" data-alt="Poster: SUSKOM 2026 Game Registration" aria-label="View the poster for SUSKOM 2026">
+          <img src="suskom-poster.png" alt="Poster: SUSKOM 2026 Game Registration" loading="lazy">
         </button>
         <div class="talk-body">
           <span class="tag">Event Committee</span>
