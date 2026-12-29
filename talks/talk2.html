@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Industry Talk 2: Case Study ORTECH | Hana Khayra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var t = 'dark';
+    try { if (localStorage.getItem('theme') === 'light') t = 'light'; } catch (e) {}
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="stylesheet" href="../talk.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="back" href="../index.html#activities">&larr; Back to Activities</a>
+    <button class="btn" id="themeBtn" type="button" aria-label="Switch between dark and light theme"></button>
+  </div>
+</header>
+
+<main class="talk-page">
+  <h1>Industry Talk 2: Case Study ORTECH</h1>
+  <p class="sub">Muhammad Haziq, Manager, Analytics Engineering, ORTECH<br>24 November 2026, DK7, Block N24</p>
+
+  <h2>Reflection</h2>
+  <p>Mr. Muhammad Haziq&rsquo;s talks made me realize that to start a data project, choosing software is not the first step. The Retail360 case study showed that it starts with understanding the client&rsquo;s problem. I found the eight stages in Retail360 useful because they show me a clear step by step approach to solve a problem.</p>
+  <p>From now on, to complete my assignment or work, I will divide the work into stages with a milestone and an owner for each task and finally check my results carefully before submission.</p>
+
+  <h2>Assignment</h2>
+  <div class="panel">
+    <a class="file-link" href="talk2-assignment.pdf" target="_blank" rel="noopener">Open assignment (PDF)</a>
+  </div>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function label() { themeBtn.textContent = root.getAttribute('data-theme') === 'dark' ? '\u2600' : '\u263E'; }
+  label();
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    label();
+  });
+})();
+</script>
+</body>
+</html>
